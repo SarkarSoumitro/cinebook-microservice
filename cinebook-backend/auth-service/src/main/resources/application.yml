@@ -1,0 +1,44 @@
+server:
+  error:
+    include-message: always
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/auth_db}
+    username: ${SPRING_DATASOURCE_USERNAME:cinebook_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:cinebook_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:cinebook}
+    password: ${SPRING_RABBITMQ_PASSWORD:cinebook_pass}
+    virtual-host: /cinebook
+
+cinebook:
+  admin:
+    email: ${CINEBOOK_ADMIN_EMAIL:admin@cinebook.com}
+    password: ${CINEBOOK_ADMIN_PASSWORD:Admin123!}
+
+jwt:
+  secret: ${JWT_SECRET:}
+  issuer: cinebook-auth
+  access-token-expiry-ms: 900000
+  refresh-token-expiry-ms: 604800000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

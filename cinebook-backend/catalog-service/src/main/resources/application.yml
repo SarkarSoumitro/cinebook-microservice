@@ -1,0 +1,48 @@
+server:
+  error:
+    include-message: always
+  port: 8082
+
+spring:
+  application:
+    name: catalog-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/catalog_db}
+    username: ${SPRING_DATASOURCE_USERNAME:cinebook_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:cinebook_pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:redis_pass}
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:cinebook}
+    password: ${SPRING_RABBITMQ_PASSWORD:cinebook_pass}
+    virtual-host: /cinebook
+
+jwt:
+  secret: ${JWT_SECRET:}
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+  upload-preset: ${CLOUDINARY_UPLOAD_PRESET:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+

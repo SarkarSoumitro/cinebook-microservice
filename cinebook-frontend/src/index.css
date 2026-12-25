@@ -1,0 +1,123 @@
+body{margin:0}
+a{text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.c{max-width:1080px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+
+/* Navbar: sticky so the buttons stay reachable on long pages.
+   Desktop appearance is unchanged (same height, colours, border). */
+.site-header{position:sticky;top:0;z-index:50}
+.site-header nav a{white-space:nowrap}
+/* Keep anchored sections clear of the sticky navbar */
+#showtimes,#soon{scroll-margin-top:64px}
+
+/* Mobile navbar: shrink gaps/font so every button fits instead of
+   wrapping ("My bookings") and clipping off-screen ("Sign in"). */
+@media (max-width:680px){
+  .site-header .c{padding-left:16px;padding-right:16px}
+  .site-header .c>a{font-size:17px !important}
+  .site-header nav{gap:16px !important;font-size:13px !important}
+}
+@media (max-width:400px){
+  .site-header .c{padding-left:12px;padding-right:12px}
+  .site-header nav{gap:8px !important;font-size:12px !important}
+  .site-header .c>a{font-size:15px !important}
+}
+
+/* Admin shell on small screens: sidebar stacks full-width above content
+   instead of squeezing into a fixed 240px column. */
+@media (max-width:820px){
+  .admin-aside{flex:1 1 100% !important}
+  .admin-main{flex:1 1 100% !important;padding:28px 20px !important}
+}
+
+/* ---------- Responsive layer ---------- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video{max-width:100%}
+input,select,textarea{max-width:100%;font-size:16px} /* 16px stops iOS zoom-on-focus */
+.admin-main table{min-width:560px}
+
+/* Tablet & below */
+@media (max-width:900px){
+  .page{min-height:0 !important}
+  .c{padding-left:20px;padding-right:20px}
+  [style*="font-size: 64px"]{font-size:44px !important}
+  [style*="font-size: 56px"]{font-size:38px !important}
+  [style*="font-size: 48px"]{font-size:36px !important}
+  [style*="font-size: 40px"]{font-size:30px !important}
+  [style*="font-size: 32px"]{font-size:26px !important}
+  [style*="gap: 56px"],[style*="gap: 48px"]{gap:32px !important}
+  /* seat map / forms take the full row; summary card goes below */
+  [style*="flex: 1 1 560px"],[style*="flex: 1 1 440px"]{flex-basis:100% !important;min-width:0 !important}
+  [style*="flex: 0 0 340px"],[style*="flex: 0 0 300px"]{flex:1 1 100% !important}
+  /* movie detail */
+  [style*="padding-top: 136px"]{padding-top:0 !important}
+  [style*="margin-top: -120px"]{margin-top:-90px !important;padding:0 8px !important;gap:24px !important}
+}
+
+/* Phones */
+@media (max-width:600px){
+  .c{padding-left:16px;padding-right:16px}
+  /* home hero */
+  [style*="padding: 72px 56px"]{padding:40px 24px !important}
+  [style*="min-height: 520px"]{min-height:360px !important}
+  [style*="height: 320px"]{height:200px !important}
+  [style*="margin-top: -120px"]{margin-top:-70px !important}
+  [style*="flex: 0 0 240px"]{flex:0 0 160px !important}
+  [style*="padding: 36px 32px"],[style*="padding: 24px 28px"],[style*="padding: 32px"]{padding:20px !important}
+  [style*="margin-top: 88px"]{margin-top:56px !important}
+  [style*="margin-top: 72px"]{margin-top:48px !important}
+  [style*="padding-top: 56px"],[style*="padding-top: 48px"]{padding-top:24px !important}
+  footer{margin-top:56px !important}
+  footer .c>div:first-child{gap:24px !important}
+  /* movie grids: two columns */
+  [style*="minmax(210px"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px 14px !important}
+  /* bigger tap-friendly, wrapping action rows */
+  .admin-main{padding:24px 16px !important}
+  /* seat map: smaller seats, scroll if still too wide */
+  button[aria-label^="Seat"]{width:32px !important;height:32px !important;border-radius:8px !important;font-size:12px}
+  [style*="min-width: 540px"]{min-width:0 !important}
+  [style*="min-width: 540px"]>div{gap:4px !important}
+  /* confirmation ticket */
+  [style*="flex: 0 0 120px"]{flex:0 0 96px !important}
+  svg[aria-label="Ticket QR code"]{width:120px !important;height:120px !important}
+}
+
+@media (max-width:360px){
+  [style*="font-size: 64px"]{font-size:36px !important}
+  [style*="font-size: 56px"]{font-size:32px !important}
+  button[aria-label^="Seat"]{width:28px !important;height:28px !important}
+}
+
+/* ---------- Chat assistant ---------- */
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:100;width:56px;height:56px;border-radius:50%;border:0;background:#0066cc;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.chat-panel{position:fixed;right:20px;bottom:20px;z-index:100;width:380px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border:1px solid #e8e8ed;border-radius:20px;box-shadow:0 16px 48px rgba(0,0,0,.25);overflow:hidden;color:#1d1d1f;font-family:-apple-system,'SF Pro Display','Helvetica Neue',Inter,Arial,sans-serif}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e8e8ed;background:#f5f5f7}
+.chat-icon-btn{width:36px;height:36px;border:0;border-radius:50%;background:transparent;font-size:18px;color:#424245}
+.chat-icon-btn:hover{background:#e8e8ed}
+.chat-list{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.chat-row{display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.chat-row.user{align-items:flex-end}
+.chat-bubble{max-width:88%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble.bot{background:#f5f5f7}
+.chat-bubble.user{background:#0066cc;color:#fff}
+.chat-bubble.error{background:#fff1f0;color:#cf1322}
+.chat-row>div:not(.chat-bubble){width:100%}
+.chat-link-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;margin-top:8px;border-radius:980px;background:#0066cc;color:#fff;font-size:14px}
+.chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+.chat-chips button{border:1px solid #0066cc;color:#0066cc;background:#fff;border-radius:980px;padding:7px 14px;font-size:13px}
+.chat-chips button:hover{background:#f0f7ff}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid #e8e8ed}
+.chat-input input{flex:1;min-width:0;height:44px;padding:0 16px;border:1px solid #86868b;border-radius:980px;font-size:16px;font-family:inherit}
+.chat-input button{height:44px;padding:0 18px;border:0;border-radius:980px;background:#0066cc;color:#fff;font-size:15px}
+.chat-input button:disabled{opacity:.5;cursor:not-allowed}
+.chat-typing{display:flex;gap:5px;align-items:center;padding:14px}
+.chat-typing span{width:7px;height:7px;border-radius:50%;background:#86868b;animation:chat-blink 1.2s infinite both}
+.chat-typing span:nth-child(2){animation-delay:.2s}
+.chat-typing span:nth-child(3){animation-delay:.4s}
+@keyframes chat-blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.chat-typing span{animation:none;opacity:.6}}
+@media (max-width:600px){
+  .chat-panel{inset:0;right:0;bottom:0;width:100%;max-width:none;height:100%;max-height:none;border-radius:0;border:0}
+  .chat-fab{right:16px;bottom:16px}
+}
