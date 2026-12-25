@@ -371,13 +371,4 @@ docker compose up --build -d booking-service
 | No emails arrive | Check `docker compose logs notification-service`. |
 | No upcoming shows | The seeded shows have passed. Add new ones at **Admin → Showtimes**. |
 
-## Known limitations
 
-CineBook is a demo project. Before using it in production, note that:
-
-- **Payments are simulated.** Only `mock` mode exists, and no money moves. Don't enter real card details.
-- **Internal endpoints are exposed on the host.** The gateway blocks `/internal/**`, but Compose also publishes ports 8081–8085 directly. Remove those `ports` entries when deploying.
-- **There is no HTTPS.** Put a TLS-terminating proxy in front of the gateway.
-- **The seat map polls every 2 seconds.** The backend broadcasts live updates, but the frontend doesn't use them yet.
-- **The waitlist isn't finished.** The gateway route and email handler exist, but nothing creates waitlist entries.
-- **Automated tests cover only the chatbot service.**
